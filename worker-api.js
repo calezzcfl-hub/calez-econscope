@@ -2,12 +2,13 @@
 async function live(){const B='https://www.bi.go.id/hargapangan/WebSite/',H={headers:{'User-Agent':'Mozilla/5.0'}},j=u=>fetch(u,H).then(r=>r.json());
  const out={fetched:new Date().toISOString()};
  try{const r=await j('https://open.er-api.com/v6/latest/USD');if(r.result==='success')out.usd={rate:r.rates.IDR,updated:r.time_last_update_utc,source:'Exchange Rate API',url:'https://www.exchangerate-api.com'}}catch(e){}
- try{const f=d=>d.toISOString().slice(0,10),end=new Date(),st=new Date(end-10*864e5),prov=(await j(B+'TabelHarga/GetRefProvince')).data;
+ try{const t=new Date(Date.now()-30*864e5).toISOString().slice(0,10),r=await j('https://api.frankfurter.dev/v1/'+t+'..?from=USD&to=IDR');if(r&&r.rates)out.usdh={source:'Frankfurter (kurs acuan ECB)',url:'https://frankfurter.dev',s:Object.entries(r.rates).map(([d,v])=>[d,v.IDR])}}catch(e){}
+ try{const f=d=>d.toISOString().slice(0,10),end=new Date(),st=new Date(end-24*864e5),prov=(await j(B+'TabelHarga/GetRefProvince')).data;
   const res=await Promise.all(prov.map(p=>j(B+`TabelHarga/GetGridDataDaerah?price_type_id=1&comcat_id=&province_id=${p.id}&regency_id=&market_id=&tipe_laporan=1&start_date=${f(st)}&end_date=${f(end)}`).then(x=>[p.name,x.data]).catch(()=>[p.name,null])));
-  const pv={};for(const [n,d] of res){if(!d)continue;const r={};let date='';for(const x of d.filter(x=>x.level==1)){const ks=Object.keys(x).filter(k=>/\d+\/\d+\/\d+/.test(k)&&x[k]&&x[k]!='-');if(!ks.length)continue;date=ks.at(-1);r[x.name]=+x[date].replace(/,/g,'')}if(Object.keys(r).length)pv[n]={date,r}}
+  const pv={};for(const [n,d] of res){if(!d)continue;const r={},h={};let date='';for(const x of d.filter(x=>x.level==1)){const ks=Object.keys(x).filter(k=>/\d+\/\d+\/\d+/.test(k)&&x[k]&&x[k]!='-');if(!ks.length)continue;date=ks.at(-1);r[x.name]=+x[date].replace(/,/g,'');h[x.name]=ks.map(k=>[k.slice(0,5),+x[k].replace(/,/g,'')])}if(Object.keys(r).length)pv[n]={date,r,h}}
   if(Object.keys(pv).length)out.pangan={source:'PIHPS Nasional, Bank Indonesia (pasar tradisional)',url:'https://www.bi.go.id/hargapangan',fetched:f(end),prov:pv}}catch(e){}
  return out}
-async function api(req,ctx){const c=caches.default,key=new Request('https://cache.local/live-v1');let r=await c.match(key);
+async function api(req,ctx){const c=caches.default,key=new Request('https://cache.local/live-v2');let r=await c.match(key);
  if(!r){r=new Response(JSON.stringify(await live()),{headers:{'content-type':'application/json','cache-control':'public, max-age=10800'}});ctx.waitUntil(c.put(key,r.clone()))}return r}
 
 const EVS=['cta_cek_gaji','manfaat_ekonomi','manfaat_gaji','manfaat_ai','kartu_ai','pilih_profil','arti_istilah','detail_lengkap','share_wa_ringkasan','pengingat_senin','topik_lain','jelajahi','kurs_profil','gaji_share_wa','gaji_simpan_gambar','gaji_isi_lain'];
