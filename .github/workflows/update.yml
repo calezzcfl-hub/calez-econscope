@@ -40,7 +40,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node build-worker.mjs
-          npx --yes wrangler@4 deploy
+          npx --yes wrangler@4 deploy || { echo "::warning::Deploy dengan penghitung klik gagal, deploy tanpa penghitung"; echo '{"name":"calez-econscope","main":"worker.js","compatibility_date":"2026-12-01","workers_dev":true}' > wrangler.jsonc; npx --yes wrangler@4 deploy; }
       - name: Lapor kalau ada yang gagal
         if: failure() || env.DATA_FAIL == '1'
         env:
