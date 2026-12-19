@@ -95,7 +95,7 @@ function go(i){page=i;draw();window.scrollTo(0,0)}
 function draw(){
 let a=el('area').selectedIndex,region=el('area').value;
 el('menu').innerHTML=tabs.map((n,j)=>j===6||j===1?'':'<button class="'+(page===j||(j===7&&page===6)?'active':'')+'" onclick="go('+j+')">'+(j===7?'Data':n)+'</button>').join('');
-let showF=page===7;el('filters').hidden=!showF;el('filters').style.display=showF?'flex':'none';el('filters').querySelector('small').textContent=page===1?'<i class=dp></i> Simulasi • angka buatan untuk latihan':'<i class=dg></i> Data asli • cuplikan bertanggal';el('fx').hidden=page!==4;
+let showF=page===7;el('filters').hidden=!showF;el('filters').style.display=showF?'flex':'none';el('filters').querySelector('small').innerHTML=page===1?'<i class=dp></i> Simulasi • angka buatan untuk latihan':'<i class=dg></i> Data asli • cuplikan bertanggal';el('fx').hidden=page!==4;
 let html='',val=(m,y)=>series[m][Math.min(19,y-2007)]*[1,1.14,1.07,.79,.91][a]+Math.max(0,y-2026)*[-.2,0,.225][scenario],delta=(m,y)=>{let d=+(val(m,y)-val(m,y-1)).toFixed(3);return d?(d>0?'↑ Naik ':'↓ Turun ')+fmt(Math.abs(d))+' poin':'Tetap'};
 let rows=topics.map((n,i)=>[n,[39,29,20,12,8][i]+((a*7+platform*11)*(i+1)%19)]).sort((x,y)=>y[1]-x[1]),bars=rows.map(([n,x])=>'<div class=row>'+n+'<b>'+x+'%</b></div><div class=meter><div style="width:'+x+'%"></div></div>').join('');
 if(!page){const D=JSON.parse(el('imf').textContent),code=['IDN','WEOWORLD','AS5','JPN','USA'][a],bad=['PCPIPCH','LUR','SI_POV_NAHC','PA_NUS_FCRF'],K=['PCPIPCH','LUR','NGDP_RPCH','SI_POV_NAHC','PA_NUS_FCRF','NE_CON_PRVT_KD_ZG','NGDPDPC'];
