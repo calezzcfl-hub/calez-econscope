@@ -44,7 +44,7 @@ x.fillStyle='#f3f3f7';x.font='800 44px '+F;x.fillText('Calez Econscope',225,200)
 x.fillStyle='#c9c6dd';x.font='500 46px '+F;x.fillText('Gaji '+rp(r.g)+' di '+r.prov,90,560);
 x.fillStyle=r.st[1];let fs=150;do{x.font='900 '+fs+'px '+F;fs-=6}while(x.measureText(r.st[0]).width>900);x.fillText(r.st[0],90,740);
 x.fillStyle='#f3f3f7';x.font='600 58px '+F;const L=r.inc?['Sembako aja udah makan',Math.round(100*r.sem/r.g)+'% gajiku.']:r.hari>=30?['Cukup sebulan penuh,','sisa '+rp(r.sisa)+'.']:['Uangku habis di','hari ke-'+Math.floor(r.hari)+' dari 30.'];L.forEach((t,i)=>x.fillText(t,90,900+i*80));
-x.fillStyle='#ffffff14';x.beginPath();x.roundRect(90,1560,900,200,40);x.fill();x.fillStyle='#d2ff66';x.font='800 52px '+F;x.fillText('Cek punyamu, gratis:',140,1645);x.fillStyle='#f3f3f7';x.font='600 38px '+F;x.fillText(location.host+'/cukup',140,1710);
+x.fillStyle='#ffffff14';x.beginPath();x.roundRect(90,1560,900,200,40);x.fill();x.fillStyle='#d2ff66';x.font='800 52px '+F;x.fillText('Cek punyamu, gratis:',140,1645);x.fillStyle='#f3f3f7';const u=location.host+'/cukup';let us=38;do{x.font='600 '+us+'px '+F;us-=2}while(x.measureText(u).width>800);x.fillText(u,140,1710);
 x.fillStyle='#a9a6c0';x.font='500 28px '+F;x.fillText('Harga sembako: PIHPS Bank Indonesia',90,1830);x.fillText('Simulasi, bukan nasihat keuangan',90,1872);
 const b=await new Promise(z=>c.toBlob(z,'image/png')),f=new File([b],'gaji-cukup-nggak.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}</script>
