@@ -7,6 +7,7 @@ on:
     branches: [main]
 permissions:
   contents: write
+  issues: write
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,7 +17,7 @@ jobs:
         with: { node-version: 22 }
       - name: Data IMF, World Bank, ILO
         if: github.event_name != 'push'
-        run: node update-data.mjs || echo "lewati, pakai data lama"
+        run: node update-data.mjs || { echo "::warning::Update data IMF/WB/ILO gagal"; echo "DATA_FAIL=1" >> $GITHUB_ENV; }
       - name: Komentar YouTube + Gemini (Minggu, atau saat dijalankan manual)
         if: github.event_name != 'push'
         env:
@@ -24,7 +25,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ "$(date -u +%u)" = "7" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            [ -n "$YT_API_KEY" ] && node social.mjs || echo "lewati: YT_API_KEY belum diisi"
+            if [ -n "$YT_API_KEY" ]; then node social.mjs || { echo "::warning::Update YouTube gagal"; echo "DATA_FAIL=1" >> $GITHUB_ENV; }; else echo "lewati: YT_API_KEY belum diisi"; fi
           fi
       - name: Simpan data baru
         if: github.event_name != 'push'
@@ -40,3 +41,9 @@ jobs:
         run: |
           node build-worker.mjs
           npx --yes wrangler@4 deploy
+      - name: Lapor kalau ada yang gagal
+        if: failure() || env.DATA_FAIL == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Update otomatis gagal ($(date -u +%F))" --body "Ada langkah yang gagal di run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Data di web mungkin belum terbaru. Buka link itu untuk lihat langkah mana yang merah." || true
