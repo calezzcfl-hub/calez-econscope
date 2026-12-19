@@ -17,8 +17,8 @@ jobs:
       - name: Data IMF, World Bank, ILO
         if: github.event_name != 'push'
         run: node update-data.mjs || echo "lewati, pakai data lama"
-      - name: Komentar YouTube + Gemini (Senin saja)
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && startsWith(format('{0}', github.event.schedule), '17') && contains('1', '1'))
+      - name: Komentar YouTube + Gemini (Minggu, atau saat dijalankan manual)
+        if: github.event_name != 'push'
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
