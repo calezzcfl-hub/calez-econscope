@@ -1,7 +1,7 @@
 // Ambil data IMF DataMapper (gratis, tanpa API key) lalu tanam ke index.html.
 // Jalankan: node update-data.mjs
 import fs from 'fs';
-const KEYS={PCPIPCH:'Inflasi (%)',LUR:'Pengangguran (%)',NGDP_RPCH:'Pertumbuhan PDB riil (%)',NGDPDPC:'PDB per kapita (USD)'};
+const KEYS={PCPIPCH:'Kenaikan harga / inflasi (%)',LUR:'Pengangguran (%)',NGDP_RPCH:'Pertumbuhan ekonomi (%)',NGDPDPC:'Pendapatan rata-rata per orang (USD)'};
 const AREAS=['IDN','WEOWORLD','AS5','JPN','USA'];
 const out={source:'IMF World Economic Outlook via DataMapper API',url:'https://www.imf.org/external/datamapper',fetched:new Date().toISOString().slice(0,10),labels:KEYS,data:{}};
 for(const k of Object.keys(KEYS)){
@@ -11,7 +11,7 @@ for(const k of Object.keys(KEYS)){
   for(const a of AREAS){const s=v[a];if(!s)continue;out.data[k][a]={};
     for(let y=2007;y<=2030;y++)if(s[y]!=null)out.data[k][a][y]=+(+s[y]).toFixed(2)}}
 // World Bank Data360 (gratis, tanpa key). Kemiskinan bersumber BPS, kurs bersumber BI/IMF IFS.
-const WB={SI_POV_NAHC:'Kemiskinan, garis nasional (%)',PA_NUS_FCRF:'Kurs rata-rata (Rp per USD)',NE_CON_PRVT_KD_ZG:'Pertumbuhan konsumsi rumah tangga (%)'};
+const WB={SI_POV_NAHC:'Penduduk miskin (%)',PA_NUS_FCRF:'Harga 1 dolar AS (Rp)',NE_CON_PRVT_KD_ZG:'Belanja rumah tangga, tumbuh (%)'};
 const WBA={IDN:'IDN',WEOWORLD:'WLD',JPN:'JPN',USA:'USA'};
 out.wb={source:'World Bank WDI via Data360 API',url:'https://data360.worldbank.org',keys:Object.keys(WB)};
 for(const [k,lab] of Object.entries(WB)){out.labels[k]=lab;out.data[k]={};
