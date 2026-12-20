@@ -25,7 +25,7 @@ Pekerja, mahasiswa, ibu rumah tangga, dan pencari kerja. Kebanyakan buka lewat H
 | Banding provinsi: termurah, termahal, urutanmu | Beranda | PIHPS + porsi asumsi |
 | Daftar belanjaku + kirim WA | Beranda | PIHPS, isian pengguna |
 | Unduh laporan PDF / Excel (CSV) | Beranda, Cek gaji | Data di atas |
-| Cek gaji cukup gak (status, sisa hari, UMP, gambar story) | /cukup | Isian pengguna, UMP, PIHPS |
+| Cek gaji cukup gak (status, sisa hari, UMP, gambar story), "Coba dengan contoh" 6 profil berlabel DATA CONTOH, simulasi dolar naik 10% | /cukup | Isian pengguna, UMP, PIHPS |
 | Karier & AI (risiko, skill, roadmap 90 hari) | /kerja | ILO + simulasi (dilabeli) |
 | Kurs rupiah | Tab Kurs | ExchangeRate-API, Frankfurter (ECB) |
 | Suara warga (komentar YouTube, sentimen) | Tab Suara warga | YouTube Data API + Gemini, dianonimkan |
