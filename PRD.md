@@ -12,7 +12,7 @@ Pekerja, mahasiswa, ibu rumah tangga, dan pencari kerja. Kebanyakan buka lewat H
 2. Setiap angka harus ada sumber dan tanggal pembaruannya.
 3. Pakai API gratis dan open source. Layanan berbayar harus disetujui pemilik dulu.
 4. Jangan simpan password dan jangan buka API key. Key cuma boleh ada di GitHub Secrets.
-5. Uji di HP dan desktop. Lihat `tests/smoke.mjs`; deploy batal kalau tes gagal.
+5. Uji di HP dan desktop. Lihat `tests/smoke.mjs`; deploy batal kalau tes gagal. Tes ngecek fungsi, error JS, tampilan melebar ke samping, /kerja, dan validitas arsip harga.
 6. Bahasa santai sehari-hari, desain gelap gaya Apple glass.
 
 ## Fitur
@@ -20,6 +20,7 @@ Pekerja, mahasiswa, ibu rumah tangga, dan pencari kerja. Kebanyakan buka lewat H
 |---|---|---|
 | Ringkasan ekonomi (inflasi, pengangguran, kemiskinan, pertumbuhan) + terjemahan "1 dari 21 orang" | Beranda | BPS, IMF, World Bank, ILOSTAT |
 | Minggu ini di provinsimu: harga sembako, ▲▼ mingguan, grafik kecil, total belanja, saran | Beranda | PIHPS Bank Indonesia (aktual), porsi belanja (asumsi) |
+| Riwayat harga: arsip harian per provinsi (`data/harga.json`), perbandingan sebulan lalu | Beranda | PIHPS (aktual, diarsip tiap hari) |
 | Pantau ★ barang: peringatan kalau naik/turun ≥3% seminggu | Beranda | PIHPS |
 | Banding provinsi: termurah, termahal, urutanmu | Beranda | PIHPS + porsi asumsi |
 | Daftar belanjaku + kirim WA | Beranda | PIHPS, isian pengguna |
@@ -49,4 +50,3 @@ Dipantau di `/stats` (jumlah klik per tombol per hari):
 ## Belum dikerjakan / butuh persetujuan
 - Domain sendiri (berbayar).
 - Akun Google Play (±$25).
-- Riwayat harga lebih dari 24 hari.

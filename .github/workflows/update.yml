@@ -27,12 +27,15 @@ jobs:
           if [ "$(date -u +%u)" = "7" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ -n "$YT_API_KEY" ]; then node social.mjs || { echo "::warning::Update YouTube gagal"; echo "DATA_FAIL=1" >> $GITHUB_ENV; }; else echo "lewati: YT_API_KEY belum diisi"; fi
           fi
+      - name: Arsip harga pangan harian
+        if: github.event_name != 'push'
+        run: node arsip.mjs || { echo "::warning::Arsip harga gagal"; echo "DATA_FAIL=1" >> $GITHUB_ENV; }
       - name: Simpan data baru
         if: github.event_name != 'push'
         run: |
           git config user.name "econscope-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html
+          git add index.html data/harga.json
           git diff --cached --quiet || git commit -m "Perbarui data otomatis" && git push || true
       - name: Tes otomatis (HP + desktop)
         run: |
