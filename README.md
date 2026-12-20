@@ -1,4 +1,4 @@
-# Calez Econscope
+# Leznova Economy
 
 Dashboard ekonomi Indonesia untuk orang awam: data resmi (BPS, Bank Indonesia, IMF, World Bank, ILO) + keluhan warga di media sosial, dijelaskan pakai bahasa sehari-hari.
 

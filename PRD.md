@@ -1,4 +1,10 @@
-# PRD: Calez Econscope
+# PRD: Leznova Economy
+
+**Leznova Economy** (sebelumnya Calez Econscope) · Economic Intelligence for Indonesia · *Pahami ekonomi. Antisipasi perubahan.* · Built by Khalish
+
+Lini produk (hanya untuk fitur yang sudah ada): **Pulse** = ringkasan ekonomi, harga minggu ini, kurs · **Insight** = data resmi · **Forecast** = proyeksi IMF (berlabel perkiraan) · **Voice** = suara warga · **Lab** = cek gaji, simulasi, karier & AI. "Leznova AI" belum dipakai karena asisten AI belum ada.
+
+Kunci localStorage lama (`ec_*`, `ck_*`) sengaja tidak diganti agar data pengguna aman. Domain dan nama worker belum diganti (butuh persetujuan).
 
 ## Tujuan (satu jalur)
 Bantu orang biasa paham **ekonomi Indonesia → efeknya ke dompet mereka**, pakai bahasa sehari-hari.
